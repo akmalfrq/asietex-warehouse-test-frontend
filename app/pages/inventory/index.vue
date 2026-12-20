@@ -182,6 +182,14 @@ const columns: TableColumn<Transaction>[] = [
         >
           Muat ulang
         </UButton>
+        <UButton
+          icon="i-lucide-clipboard-check"
+          color="warning"
+          variant="outline"
+          to="/inventory/adjustment"
+        >
+          Opname
+        </UButton>
         <UButton icon="i-lucide-plus" to="/inventory/create">Tambah</UButton>
       </div>
     </div>
