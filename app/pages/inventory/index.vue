@@ -143,27 +143,21 @@ const columns: TableColumn<Transaction>[] = [
     id: "actions",
     header: "",
     cell: ({ row }) =>
-      row.original.txn_type === "i" || row.original.txn_type === "o"
-        ? h(
-            "div",
-            { class: "flex justify-end" },
-            h(
-              UButton,
-              {
-                size: "xs",
-                color: "neutral",
-                variant: "ghost",
-                icon: "i-lucide-undo-2",
-                onClick: () =>
-                  navigateTo({
-                    path: "/inventory-transactions/create",
-                    query: { type: "c", inventory_id: row.original.id },
-                  }),
-              },
-              () => "Koreksi",
-            ),
-          )
-        : null,
+      h(
+        "div",
+        { class: "flex justify-end" },
+        h(
+          UButton,
+          {
+            size: "xs",
+            color: "neutral",
+            variant: "outline",
+            icon: "i-lucide-eye",
+            to: `/inventory/${row.original.id}`,
+          },
+          () => "Detail",
+        ),
+      ),
   },
 ];
 </script>
