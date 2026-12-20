@@ -47,12 +47,13 @@ const filterTypeOptions = [
   ...formTypeOptions,
 ];
 
-const { data, status, error, refresh } = await useAsyncData(
+const { data, status, error, refresh } = useAsyncData(
   "partners",
   async () => {
     const res = await api.get<ListResponse>(ENDPOINT);
     return res.data;
   },
+  { lazy: true },
 );
 
 const errorMessage = computed(() => {

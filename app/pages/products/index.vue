@@ -3,6 +3,8 @@ import { z } from "zod";
 import type { TableColumn, FormSubmitEvent } from "@nuxt/ui";
 import { useApi } from "~/composables/useApi";
 
+const ENDPOINT = "/product";
+
 interface Product {
   id: number;
   name: string;
@@ -24,12 +26,13 @@ const UButton = resolveComponent("UButton");
 
 const search = ref("");
 
-const { data, status, error, refresh } = await useAsyncData(
+const { data, status, error, refresh } = useAsyncData(
   "products",
   async () => {
-    const res = await api.get<ListResponse>("/product");
+    const res = await api.get<ListResponse>(ENDPOINT);
     return res.data;
   },
+  { lazy: true },
 );
 
 const filtered = computed(() => {

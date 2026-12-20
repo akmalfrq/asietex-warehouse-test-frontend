@@ -43,7 +43,7 @@ const items = computed<NavigationMenuItem[]>(() => [
   {
     label: "Transaksi Inventory",
     icon: "i-lucide-arrow-left-right",
-    to: "/inventories",
+    to: "/inventory",
     onSelect: () => {
       open.value = false;
     },

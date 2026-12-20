@@ -2,6 +2,8 @@
 import type { TableColumn } from "@nuxt/ui";
 import { useApi } from "~/composables/useApi";
 
+const ENDPOINT = "/user";
+
 interface User {
   id: number;
   name: string;
@@ -17,12 +19,13 @@ interface UsersResponse {
 
 const api = useApi();
 
-const { data, status, error, refresh } = await useAsyncData(
+const { data, status, error, refresh } = useAsyncData(
   "users",
   async () => {
-    const res = await api.get<UsersResponse>("/user");
+    const res = await api.get<UsersResponse>(ENDPOINT);
     return Array.isArray(res.data) ? res.data : res.data.data;
   },
+  { lazy: true },
 );
 
 const columns: TableColumn<User>[] = [

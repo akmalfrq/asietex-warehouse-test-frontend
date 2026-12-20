@@ -31,6 +31,7 @@ interface ListResponse {
   data: Transaction[];
 }
 
+const UButton = resolveComponent("UButton");
 const api = useApi();
 const UBadge = resolveComponent("UBadge");
 
@@ -50,6 +51,7 @@ const { data, status, error, refresh } = await useAsyncData(
     const res = await api.get<ListResponse>(ENDPOINT);
     return res.data;
   },
+  { lazy: true },
 );
 
 const errorMessage = computed(() => {
@@ -137,6 +139,32 @@ const columns: TableColumn<Transaction>[] = [
       return t.inventory_id ? `${base} (ref #${t.inventory_id})` : base;
     },
   },
+  {
+    id: "actions",
+    header: "",
+    cell: ({ row }) =>
+      row.original.txn_type === "i" || row.original.txn_type === "o"
+        ? h(
+            "div",
+            { class: "flex justify-end" },
+            h(
+              UButton,
+              {
+                size: "xs",
+                color: "neutral",
+                variant: "ghost",
+                icon: "i-lucide-undo-2",
+                onClick: () =>
+                  navigateTo({
+                    path: "/inventory-transactions/create",
+                    query: { type: "c", inventory_id: row.original.id },
+                  }),
+              },
+              () => "Koreksi",
+            ),
+          )
+        : null,
+  },
 ];
 </script>
 
@@ -160,6 +188,7 @@ const columns: TableColumn<Transaction>[] = [
         >
           Muat ulang
         </UButton>
+        <UButton icon="i-lucide-plus" to="/inventory/create">Tambah</UButton>
       </div>
     </div>
 
