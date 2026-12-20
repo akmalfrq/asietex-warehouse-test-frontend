@@ -1,5 +1,11 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
+  ssr: false,
+
+  app: {
+    baseURL: "/app/", // harus sama dengan nama folder di public Laravel
+  },
+
   modules: ["@nuxt/eslint", "@nuxt/ui", "@pinia/nuxt"],
 
   devtools: {
